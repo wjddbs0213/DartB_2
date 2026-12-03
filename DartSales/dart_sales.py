@@ -1,4 +1,5 @@
 import io
+import os
 import re
 import time
 import zipfile
@@ -12,7 +13,6 @@ from pathlib import Path
 # 설정
 # ==========================================================
 
-API_KEY = "784c777f268a9b56ed512fb5358dee2ad5678e94"
 
 INPUT_FILE = "조사.xlsx"
 OUTPUT_FILE = "조사_매출액완료.xlsx"
@@ -346,10 +346,10 @@ def get_revenue(api_key, corp_code, year):
 
             data = response.json()
 
-        except Exception as e:
+        except Exception as error:
 
             print(
-                f"    API 오류: {e}"
+                f"    API 오류: {type(error).__name__}"
             )
 
             time.sleep(1)
@@ -410,13 +410,9 @@ def to_million_won(amount):
 
 def main():
 
-    if API_KEY == "여기에_OPEN_DART_API_KEY_입력":
-
-        print(
-            "\nAPI_KEY를 먼저 입력해주세요."
-        )
-
-        return
+    api_key = os.environ.get('OPEN_DART_API_KEY', '').strip()
+    if not api_key:
+        raise SystemExit('OPEN_DART_API_KEY 환경 변수를 설정해주세요.')
 
     input_path = Path(INPUT_FILE)
 
@@ -444,7 +440,10 @@ def main():
     # DART 기업 목록
     # ----------------------------------------------
 
-    corp_list = get_corp_codes(API_KEY)
+    try:
+        corp_list = get_corp_codes(api_key)
+    except requests.RequestException as error:
+        raise SystemExit(f'DART 기업 목록 요청 실패: {type(error).__name__}') from None
 
     # ----------------------------------------------
     # 추가 정보용 열
@@ -529,7 +528,7 @@ def main():
             )
 
             result = get_revenue(
-                API_KEY,
+                api_key,
                 corp["corp_code"],
                 year
             )
