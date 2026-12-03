@@ -68,16 +68,16 @@
 
 ## 03-4. 조건부 서식으로 빠르게 데이터 분석하기
 > **특정 값보다 크거나 작을 때 강조하기(137 ~139p)를 진행 후 인증사진을 첨부해주세요.**
-![alt text](image-5.png)
+![alt text](assets/image-5.png)
 - 홈 - 조건부서식
-![alt text](image-6.png)
+![alt text](assets/image-6.png)
 
 > **조건을 만족할 때 전체 행 강조하기(141 ~142p)를 진행 후 인증사진을 첨부해주세요.**
-![alt text](image-8.png)
-![alt text](image-7.png)
+![alt text](assets/image-8.png)
+![alt text](assets/image-7.png)
 
 > **여러 조건에 모두 만족하는 셀 강조하기(143 ~144p)를 진행 후 인증사진을 첨부해주세요.**
-![alt text](image-9.png)
+![alt text](assets/image-9.png)
 = AND($C5="O", $D5="O")
 
 ---

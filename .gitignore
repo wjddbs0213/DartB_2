@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+!.env.example
+*_대표자주소매칭결과*.xlsx
+*_오류기록.txt
+*_임시.xlsx
+marketbz_chrome_profile/

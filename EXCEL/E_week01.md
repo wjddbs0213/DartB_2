@@ -197,24 +197,24 @@
 - =COUNTIF($B:$B,B1)<=1 
    
    -> B열 전체에서 B1이랑 값이 같은 셀의 개수가 1개 이하이면 TRUE
-![오류](image.png)
+![오류](assets/image.png)
 - 오류메세지도 넣어주기
 
 **결과**
-![오류](image-1.png)
+![오류](assets/image-1.png)
 
 ## 02-4. 엑셀 데이터 가공을 위한 텍스트 나누고 합치기
 > **여러 줄을 한 줄로 합치거나 한 줄을 여러 줄로 분리하기(104 ~107p)를 진행 후 인증사진을 첨부해주세요.**
-![alt text](image-2.png)
+![alt text](assets/image-2.png)
 - 찾을 내용: **ctrl + J** (줄바꿈)
 - 바꿀 내용: 쉼표(,)
-![alt text](image-3.png)
+![alt text](assets/image-3.png)
 - 찾을 내용: **. + spacebar**
 - 바꿀 내용: **. + ctrl + J**
 
 > **여러 열에 입력된 내용을 간단하게 한 열로 합치기(108 ~109p)를 진행 후 인증사진을 첨부해주세요.**
 - 그대로 워드로 옮겨서 **표 레이아웃-텍스트변환-단락기호** 선택
-![alt text](image-4.png)
+![alt text](assets/image-4.png)
 
 ---
 
